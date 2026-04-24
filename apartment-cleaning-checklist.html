@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Apartment Cleaning Checklist</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Epilogue:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #F2EDE6;
+  --card: #FBF8F4;
+  --ink: #1E1C19;
+  --mid: #6E6860;
+  --faint: #C8C0B4;
+  --rule: #E0D8CE;
+  --green: #4A7A50;
+  --green-bg: #EBF3EC;
+  --green-light: #B8D4BA;
+  --orange: #C4603A;
+  --orange-bg: #FAF0EB;
+  --orange-light: #E8C0AE;
+  --blue: #3A6080;
+  --blue-bg: #EAF0F5;
+  --blue-light: #AACAE0;
+  --purple: #6A4E8A;
+  --purple-bg: #F0EAF7;
+  --purple-light: #C4AADA;
+}
+
+body {
+  background: var(--bg);
+  font-family: 'Epilogue', sans-serif;
+  color: var(--ink);
+  min-height: 100vh;
+  padding: 0 0 80px;
+}
+
+/* HERO */
+.hero {
+  background: var(--ink);
+  color: white;
+  padding: 48px 24px 40px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 30% 60%, rgba(74,122,80,0.25) 0%, transparent 60%),
+              radial-gradient(ellipse at 80% 20%, rgba(196,96,58,0.2) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.hero-eyebrow {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--green-light);
+  margin-bottom: 14px;
+  position: relative;
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(36px, 7vw, 56px);
+  line-height: 1.05;
+  margin-bottom: 14px;
+  position: relative;
+}
+
+.hero h1 em {
+  font-style: italic;
+  font-weight: 400;
+  color: #D4C8B8;
+}
+
+.hero-sub {
+  font-size: 14px;
+  color: #A8A098;
+  font-weight: 300;
+  max-width: 380px;
+  margin: 0 auto 24px;
+  line-height: 1.6;
+  position: relative;
+}
+
+/* PROGRESS */
+.progress-wrap {
+  max-width: 340px;
+  margin: 0 auto;
+  position: relative;
+}
+
+.progress-track {
+  background: rgba(255,255,255,0.12);
+  border-radius: 99px;
+  height: 5px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--green-light);
+  border-radius: 99px;
+  width: 0%;
+  transition: width 0.4s ease;
+}
+
+.progress-meta {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+  font-size: 11px;
+  color: #7A7268;
+}
+
+#progressCount { color: var(--green-light); font-weight: 500; }
+
+/* TABS */
+.tabs-wrap {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--bg);
+  border-bottom: 1.5px solid var(--rule);
+  padding: 0 16px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.tabs-wrap::-webkit-scrollbar { display: none; }
+
+.tabs {
+  display: flex;
+  gap: 0;
+  width: max-content;
+  min-width: 100%;
+}
+
+.tab {
+  padding: 14px 18px 12px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--mid);
+  cursor: pointer;
+  border-bottom: 2.5px solid transparent;
+  transition: all 0.2s;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.tab:hover { color: var(--ink); }
+.tab.active { color: var(--ink); border-bottom-color: var(--ink); }
+
+/* CONTENT */
+.content {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 32px 16px 0;
+}
+
+.panel { display: none; }
+.panel.active { display: block; }
+
+/* SECTION */
+.section { margin-bottom: 36px; }
+
+.section-label {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--mid);
+  margin-bottom: 14px;
+  padding-left: 2px;
+}
+
+/* STEPS */
+.steps { display: flex; flex-direction: column; gap: 8px; }
+
+.step {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: var(--card);
+  border: 1.5px solid var(--rule);
+  border-radius: 10px;
+  padding: 13px 14px;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s, opacity 0.2s;
+}
+
+.step:hover { border-color: var(--faint); }
+
+.step.done {
+  opacity: 0.65;
+  background: #F5F2EE;
+}
+
+.step.done .step-text { text-decoration: line-through; color: var(--mid); }
+
+.box {
+  width: 20px; height: 20px;
+  border: 2px solid var(--faint);
+  border-radius: 5px;
+  flex-shrink: 0;
+  margin-top: 1px;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.2s;
+  background: white;
+}
+
+.step.done .box {
+  background: var(--green);
+  border-color: var(--green);
+}
+
+.tick { display: none; color: white; font-size: 11px; font-weight: 700; }
+.step.done .tick { display: block; }
+
+.step-body { flex: 1; }
+
+.step-text {
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--ink);
+  font-weight: 400;
+}
+
+.step-text strong { font-weight: 500; }
+
+.product-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 6px;
+  background: var(--orange-bg);
+  border: 1px solid var(--orange-light);
+  border-radius: 99px;
+  padding: 2px 9px 2px 6px;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--orange);
+}
+
+.tip-block {
+  background: var(--blue-bg);
+  border-left: 3px solid var(--blue-light);
+  border-radius: 0 8px 8px 0;
+  padding: 11px 14px;
+  margin-top: 12px;
+  font-size: 12.5px;
+  color: var(--blue);
+  line-height: 1.5;
+}
+
+.tip-block strong { font-weight: 500; }
+
+/* FREQUENCY BADGES */
+.freq {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border-radius: 4px;
+  padding: 2px 6px;
+  margin-bottom: 6px;
+}
+
+.freq-daily { background: var(--orange-bg); color: var(--orange); }
+.freq-weekly { background: var(--green-bg); color: var(--green); }
+.freq-monthly { background: var(--purple-bg); color: var(--purple); }
+
+/* SHOPPING LIST */
+.shop-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+@media (max-width: 480px) { .shop-grid { grid-template-columns: 1fr; } }
+
+.shop-card {
+  background: var(--card);
+  border: 1.5px solid var(--rule);
+  border-radius: 10px;
+  padding: 14px 15px;
+}
+
+.shop-cat {
+  font-size: 9.5px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--faint);
+  margin-bottom: 3px;
+}
+
+.shop-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 15px;
+  margin-bottom: 4px;
+}
+
+.shop-desc {
+  font-size: 12px;
+  color: var(--mid);
+  line-height: 1.5;
+}
+
+.shop-price {
+  margin-top: 6px;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--green);
+}
+
+.total-bar {
+  background: var(--ink);
+  color: white;
+  border-radius: 10px;
+  padding: 16px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 16px;
+}
+
+.total-label { font-size: 13px; color: #A8A098; }
+.total-amount { font-family: 'Playfair Display', serif; font-size: 24px; }
+
+/* RULE */
+.rule-block {
+  background: var(--ink);
+  color: white;
+  border-radius: 12px;
+  padding: 20px 22px;
+  margin-bottom: 24px;
+  position: relative;
+  overflow: hidden;
+}
+
+.rule-block::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 80% 50%, rgba(74,122,80,0.2) 0%, transparent 60%);
+}
+
+.rule-title {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 20px;
+  margin-bottom: 8px;
+  position: relative;
+}
+
+.rule-text {
+  font-size: 13px;
+  color: #A8A098;
+  line-height: 1.6;
+  position: relative;
+}
+
+/* RESET */
+.reset-btn {
+  display: block;
+  margin: 32px auto 0;
+  background: none;
+  border: 1.5px solid var(--rule);
+  border-radius: 99px;
+  padding: 9px 22px;
+  font-size: 12px;
+  font-family: 'Epilogue', sans-serif;
+  color: var(--mid);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.reset-btn:hover { border-color: var(--orange-light); color: var(--orange); }
+
+/* ANIMATE IN */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.panel.active .section {
+  animation: fadeUp 0.3s ease both;
+}
+
+.panel.active .section:nth-child(2) { animation-delay: 0.05s; }
+.panel.active .section:nth-child(3) { animation-delay: 0.1s; }
+.panel.active .section:nth-child(4) { animation-delay: 0.15s; }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <p class="hero-eyebrow">Studio / 1BR · Cleaning 101</p>
+  <h1>Your Apartment,<br><em>Actually Clean</em></h1>
+  <p class="hero-sub">Everything you need to know, room by room, with exact products. Tap steps to check them off.</p>
+  <div class="progress-wrap">
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="progress-meta">
+      <span><span id="progressCount">0</span> steps done</span>
+      <span id="progressPct">0%</span>
+    </div>
+  </div>
+</div>
+
+<div class="tabs-wrap">
+  <div class="tabs">
+    <div class="tab active" onclick="showTab('kitchen')">🍳 Kitchen</div>
+    <div class="tab" onclick="showTab('bathroom')">🚿 Bathroom</div>
+    <div class="tab" onclick="showTab('floors')">🧹 Floors</div>
+    <div class="tab" onclick="showTab('surfaces')">✨ Surfaces</div>
+    <div class="tab" onclick="showTab('routine')">📅 Routine</div>
+    <div class="tab" onclick="showTab('shop')">🛒 Shopping List</div>
+  </div>
+</div>
+
+<div class="content">
+
+<!-- KITCHEN -->
+<div class="panel active" id="panel-kitchen">
+  <div class="rule-block">
+    <div class="rule-title">The Kitchen Rule</div>
+    <div class="rule-text">Wipe down after every cook session. The 2-minute wipe now saves you 20 minutes of scrubbing later. Grease left on surfaces bakes in and becomes a nightmare.</div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Counters + Stovetop</div>
+    <div class="steps">
+      <div class="step" onclick="toggle(this)">
+        <div class="box"><span class="tick">✓</span></div>
+        <div class="step-body">
+          <div class="step-text">Spray counters with <strong>all-purpose cleaner</strong> and wipe with a microfiber cloth in one direction (don't scrub in circles — you'll just push crumbs around)</div>
+          <div class="product-tag">🛒 Method All-Purpose Spray</div>
+        </div>
+      </div>
+      <div class="step" onclick="toggle(this)">
+        <div class="box"><span class="tick">✓</span></div>
+        <div class="step-body">
+          <div class="step-text">For stovetop: spray and <strong>let it sit 2-3 min</strong> before wiping. For baked-on gunk, sprinkle baking soda first, spray, wait, then scrub with a non-scratch sponge</div>
+          <div class="product-tag">🛒 Arm & Hammer Baking Soda</div>
+        </div>
+      </div>
+      <div class="step" onclick="toggle(this)">
+        <div class="box"><span class="tick">✓</span></div>
+        <div class="step-body">
+          <div class="step-text">Remove stovetop grates (if gas) and soak in hot soapy water for 15 min once a week. Scrub, rinse, dry completely before putting back</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Sink + Dishes</div>
+    <div class="steps">
+      <div class="step" onclick="toggle(this)">
+        <div class="box"><span class="tick">✓</span></div>
+        <div class="step-body">
+          <div class="step-text">Don't let dishes sit — soaking is fine, abandoning is not. A dish left overnight gets crusty and gross and you'll hate yourself</div>
+        </div>
+      </div>
+      <div class="step" onclick="toggle(this)">
+        <div class="box"><span class="tick">✓</span></div>
+        <div class="step-body">
+          <div class="step-text">Scrub the sink basin with a little dish soap and a sponge weekly. Rinse the drain with boiling water monthly to prevent buildup</div>
+          <div class="product-tag">🛒 Dawn Dish Soap</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Microwave + Fridge</div>
+    <div class="steps">
+      <div class="step" onclick="toggle(this)">
+        <div class="box"><span class="tick">✓</span></div>
+        <div class="step-body">
+          <div class="step-text"><strong>Microwave hack:</strong> Put a bowl of water + a few lemon slices inside, run for 3 minutes. The steam loosens everything. Wipe down while it's still warm</div>
+        </div>
+      </div>
+      <div class="step" onclick="toggle(this)">
+        <div class="box"><span class="tick">✓</span></div>
+        <div class="step-body">
+          <div class="step-text">Fridge: wipe shelves with diluted white vinegar monthly. Throw out anything expired. Keep an open box of baking soda inside to absorb odors</div>
+          <div class="product-tag">🛒 Lucy's White Vinegar</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- BATHROOM -->
+<div class="panel" id="panel-bathroom">
+  <div class="rule-block">
+    <div class="rule-title">The Bathroom Rule</div>
+    <div class="rule-text">Spray → Wait → Scrub → Rinse. In that order, every time. The waiting is 50% of the job — the cleaner loosens the grime so you don't have to muscle through it.</div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Toilet — Dedicated brush only, never use it elsewhere</div>
+    <div class="steps">
+      <div class="step" onclick="toggle(this)">
+        <div class="box"><span class="tick">✓</span></div>
+        <div class="step-body">
+          <div class="step-text">Squirt toilet bowl cleaner under the rim, let drip down the sides. Wait 1+ minutes</div>
+          <div class="product-tag">🛒 Lysol Toilet Bowl Cleaner</div>
+        </div>
+      </div>
+      <div class="step" onclick="toggle(this)">
+        <div class="box"><span class="tick">✓</span></div>
+        <div class="step-body">
+          <div class="step-text">Scrub under the rim first, then work down. Flush while brush is in bowl to rinse it</div>
+        </div>
+      </div>
+      <div class="step" onclick="toggle(this)">
+        <div class="box"><span class="tick">✓</span></div>
+        <div class="step-body">
+          <div class="step-text">Spray the outside (tank, seat, base) with all-purpose and wipe with a dedicated cloth</div>
+          <div class="product-tag">🛒 Method All-Purpose Spray</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Tub + Shower</div>
+    <div class="steps">
+      <div class="step" onclick="toggle(this)">
+        <div class="box"><span class="tick">✓</span></div>
+        <div class="step-body">
+          <div class="step-text">Wet surface. Spray Scrubbing Bubbles on walls, tub basin, and around drain. <strong>Wait 5 minutes</strong></div>
+          <div class="product-tag">🛒 Scrubbing Bubbles</div>
+        </div>
+      </div>
+      <div class="step" onclick="toggle(this)">
+        <div class="box"><span class="tick">✓</span></div>
+        <div class="step-body">
+          <div class="step-text">Scrub top-to-bottom in circles. Focus on waterline ring, corners, and drain. Rinse from top down</div>
+        </div>
+      </div>
+    </div>
+    <div class="tip-block"><strong>Use a squeegee after every shower</strong> — 30 seconds of squeegee-ing means you barely ever need to deep-clean soap scum.</div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Sink + Mirror</div>
+    <div class="steps">
+      <div class="step" onclick="toggle(this)">
+        <div class="box"><span class="tick">✓</span></div>
+        <div class="step-body">
+          <div class="step-text">Sprinkle baking soda in the basin, scrub in circles with a wet brush, get into the drain. Use an old toothbrush around the faucet base</div>
+        </div>
+      </div>
+      <div class="step" onclick="toggle(this)">
+        <div class="box"><span class="tick">✓</span></div>
+        <div class="step-body">
+          <div class="step-text">Spray mirror with glass cleaner and wipe with a <strong>dry</strong> microfiber cloth. Wet = streaks</div>
+          <div class="product-tag">🛒 Windex Original</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FLOORS -->
+<div class="panel" id="panel-floors">
+  <div class="rule-block">
+    <div class="rule-title">The Floors Rule</div>
+    <div class="rule-text">Sweep or vacuum before you mop. Mopping without sweeping first just moves dirt around in a muddy smear. Know your floor type — hardwood and tile need different products.</div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Step 1: Sweep or Vacuum</div>
+    <div class="steps">
+      <div class="step" onclick="toggle(this)">
+        <div class="box"><span class="tick">✓</span></div>
+        <div class="step-body">
+          <div class="step-text">Start from the far corner, work toward the door. Get into corners and along baseboards — dust and cat hair love to hide there (hi, Archie and Ruby 🐱)</div>
+        </div>
+      </div>
+      <div class="step" onclick="toggle(this)">
+        <div class="box"><span class="tick">✓</span></div>
+        <div class="step-body">
+          <div class="step-text">A cordless vacuum handles both pet hair and hard floors — worth the investment for a 1BR. Bissell CrossWave or Shark IZ series are solid mid-range options</div>
+          <div class="product-tag">🛒 Bissell CrossWave Cordless</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Step 2: Mop</div>
+    <div class="steps">
+      <div class="step" onclick="toggle(this)">
+        <div class="box"><span class="tick">✓</span></div>
+        <div class="step-body">
+          <div class="step-text"><strong>Hardwood:</strong> Use a damp (not wet) mop with hardwood-specific cleaner. Too much water warps wood. Swiffer WetJet with hardwood solution works great for a 1BR</div>
+          <div class="product-tag">🛒 Bona Hardwood Floor Cleaner</div>
+        </div>
+      </div>
+      <div class="step" onclick="toggle(this)">
+        <div class="box"><span class="tick">✓</span></div>
+        <div class="step-body">
+          <div class="step-text"><strong>Tile:</strong> Mix a small squirt of dish soap or a capful of Pine-Sol into a bucket of warm water. Mop in sections, rinse the mop head frequently</div>
+          <div class="product-tag">🛒 Pine-Sol Original</div>
+        </div>
+      </div>
+      <div class="step" onclick="toggle(this)">
+        <div class="box"><span class="tick">✓</span></div>
+        <div class="step-body">
+          <div class="step-text">Work backward toward the door so you don't walk on what you've cleaned. Let it fully dry before walking on it (especially hardwood)</div>
+        </div>
+      </div>
+    </div>
+    <div class="tip-block"><strong>Rugs:</strong> Take them outside and shake them out, or vacuum both sides. For spot stains, blot (don't rub) with cold water and a tiny drop of dish soap.</div>
+  </div>
+</div>
+
+<!-- SURFACES -->
+<div class="panel" id="panel-surfaces">
+  <div class="rule-block">
+    <div class="rule-title">The Surfaces Rule</div>
+    <div class="rule-text">Dust before you vacuum — always. That way the dust that falls to the floor gets picked up, not left behind. Top-to-bottom is the universal cleaning direction.</div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Dusting</div>
+    <div class="steps">
+      <div class="step" onclick="toggle(this)">
+        <div class="box"><span class="tick">✓</span></div>
+        <div class="step-body">
+          <div class="step-text">Use a dry microfiber cloth (not a feather duster — those just scatter dust). Wipe shelves, furniture, windowsills top-to-bottom</div>
+        </div>
+      </div>
+      <div class="step" onclick="toggle(this)">
+        <div class="box"><span class="tick">✓</span></div>
+        <div class="step-body">
+          <div class="step-text">Ceiling fans: put an old pillowcase over each blade and pull it off — the dust goes inside the pillowcase instead of everywhere. You're welcome</div>
+        </div>
+      </div>
+      <div class="step" onclick="toggle(this)">
+        <div class="box"><span class="tick">✓</span></div>
+        <div class="step-body">
+          <div class="step-text">Baseboards: wipe with a damp microfiber cloth. Monthly is enough — but do it, they get gross without you noticing</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Glass + Mirrors (Everywhere)</div>
+    <div class="steps">
+      <div class="step" onclick="toggle(this)">
+        <div class="box"><span class="tick">✓</span></div>
+        <div class="step-body">
+          <div class="step-text">Spray Windex and wipe with a <strong>dry</strong> microfiber cloth in an S-pattern (not circles). Works for windows, mirrors, and glass coffee tables</div>
+          <div class="product-tag">🛒 Windex Original</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Upholstery + Couch</div>
+    <div class="steps">
+      <div class="step" onclick="toggle(this)">
+        <div class="box"><span class="tick">✓</span></div>
+        <div class="step-body">
+          <div class="step-text">Vacuum cushions and crevices with an upholstery attachment monthly. Remove cushions to get underneath — you'll find things you don't want to find</div>
+        </div>
+      </div>
+      <div class="step" onclick="toggle(this)">
+        <div class="box"><span class="tick">✓</span></div>
+        <div class="step-body">
+          <div class="step-text">For fabric: spot-treat with upholstery cleaner. For leather/faux leather: wipe with a barely damp cloth, then dry immediately</div>
+          <div class="product-tag">🛒 Folex Carpet & Upholstery Cleaner</div>
+        </div>
+      </div>
+    </div>
+    <div class="tip-block"><strong>Cat hair tip:</strong> Rubber gloves + slightly damp hands run over upholstery picks up pet hair better than a lint roller. Cheap and weirdly satisfying.</div>
+  </div>
+</div>
+
+<!-- ROUTINE -->
+<div class="panel" id="panel-routine">
+  <div class="section">
+    <div class="section-label">Daily — ~5 min</div>
+    <div class="steps">
+      <div class="step" onclick="toggle(this)">
+        <div class="box"><span class="tick">✓</span></div>
+        <div class="step-body"><span class="freq freq-daily">Daily</span><br><div class="step-text">Wipe kitchen counters after cooking</div></div>
+      </div>
+      <div class="step" onclick="toggle(this)">
+        <div class="box"><span class="tick">✓</span></div>
+        <div class="step-body"><span class="freq freq-daily">Daily</span><br><div class="step-text">Do dishes or load dishwasher — don't let them sit overnight</div></div>
+      </div>
+      <div class="step" onclick="toggle(this)">
+        <div class="box"><span class="tick">✓</span></div>
+        <div class="step-body"><span class="freq freq-daily">Daily</span><br><div class="step-text">Squeegee shower walls after showering (takes 30 seconds)</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Weekly — ~45 min total</div>
+    <div class="steps">
+      <div class="step" onclick="toggle(this)">
+        <div class="box"><span class="tick">✓</span></div>
+        <div class="step-body"><span class="freq freq-weekly">Weekly</span><br><div class="step-text">Vacuum or sweep all floors, then mop</div></div>
+      </div>
+      <div class="step" onclick="toggle(this)">
+        <div class="box"><span class="tick">✓</span></div>
+        <div class="step-body"><span class="freq freq-weekly">Weekly</span><br><div class="step-text">Clean toilet, sink, and wipe bathroom surfaces</div></div>
+      </div>
+      <div class="step" onclick="toggle(this)">
+        <div class="box"><span class="tick">✓</span></div>
+        <div class="step-body"><span class="freq freq-weekly">Weekly</span><br><div class="step-text">Wipe kitchen stovetop and counters properly (not just a quick swipe)</div></div>
+      </div>
+      <div class="step" onclick="toggle(this)">
+        <div class="box"><span class="tick">✓</span></div>
+        <div class="step-body"><span class="freq freq-weekly">Weekly</span><br><div class="step-text">Wipe mirrors and any glass surfaces</div></div>
+      </div>
+      <div class="step" onclick="toggle(this)">
+        <div class="box"><span class="tick">✓</span></div>
+        <div class="step-body"><span class="freq freq-weekly">Weekly</span><br><div class="step-text">Empty all trash cans</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Monthly — ~1 hour</div>
+    <div class="steps">
+      <div class="step" onclick="toggle(this)">
+        <div class="box"><span class="tick">✓</span></div>
+        <div class="step-body"><span class="freq freq-monthly">Monthly</span><br><div class="step-text">Deep clean tub/shower</div></div>
+      </div>
+      <div class="step" onclick="toggle(this)">
+        <div class="box"><span class="tick">✓</span></div>
+        <div class="step-body"><span class="freq freq-monthly">Monthly</span><br><div class="step-text">Clean microwave with lemon steam trick</div></div>
+      </div>
+      <div class="step" onclick="toggle(this)">
+        <div class="box"><span class="tick">✓</span></div>
+        <div class="step-body"><span class="freq freq-monthly">Monthly</span><br><div class="step-text">Wipe fridge shelves with diluted white vinegar, toss expired food</div></div>
+      </div>
+      <div class="step" onclick="toggle(this)">
+        <div class="box"><span class="tick">✓</span></div>
+        <div class="step-body"><span class="freq freq-monthly">Monthly</span><br><div class="step-text">Dust ceiling fans, baseboards, and shelves</div></div>
+      </div>
+      <div class="step" onclick="toggle(this)">
+        <div class="box"><span class="tick">✓</span></div>
+        <div class="step-body"><span class="freq freq-monthly">Monthly</span><br><div class="step-text">Wash microfiber cloths (just toss in the wash, no fabric softener)</div></div>
+      </div>
+      <div class="step" onclick="toggle(this)">
+        <div class="box"><span class="tick">✓</span></div>
+        <div class="step-body"><span class="freq freq-monthly">Monthly</span><br><div class="step-text">Vacuum upholstery and under couch cushions</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SHOPPING LIST -->
+<div class="panel" id="panel-shop">
+  <div class="section">
+    <div class="section-label">Cleaners</div>
+    <div class="shop-grid">
+      <div class="shop-card">
+        <div class="shop-cat">All-Purpose</div>
+        <div class="shop-name">Method All-Purpose Spray</div>
+        <div class="shop-desc">Non-toxic, smells great, works on nearly every surface</div>
+        <div class="shop-price">~$4</div>
+      </div>
+      <div class="shop-card">
+        <div class="shop-cat">Bathroom</div>
+        <div class="shop-name">Scrubbing Bubbles</div>
+        <div class="shop-desc">Foaming action does the heavy lifting on tub, shower, and sink</div>
+        <div class="shop-price">~$5</div>
+      </div>
+      <div class="shop-card">
+        <div class="shop-cat">Toilet</div>
+        <div class="shop-name">Lysol Toilet Bowl Cleaner</div>
+        <div class="shop-desc">Angled bottle gets under the rim. Use with the toilet-only brush</div>
+        <div class="shop-price">~$4</div>
+      </div>
+      <div class="shop-card">
+        <div class="shop-cat">Glass + Mirrors</div>
+        <div class="shop-name">Windex Original</div>
+        <div class="shop-desc">The classic. Streak-free when used with a dry microfiber cloth</div>
+        <div class="shop-price">~$4</div>
+      </div>
+      <div class="shop-card">
+        <div class="shop-cat">Floors (Hardwood)</div>
+        <div class="shop-name">Bona Hardwood Cleaner</div>
+        <div class="shop-desc">Safe for wood, won't leave residue or cause warping</div>
+        <div class="shop-price">~$8</div>
+      </div>
+      <div class="shop-card">
+        <div class="shop-cat">Floors (Tile)</div>
+        <div class="shop-name">Pine-Sol Original</div>
+        <div class="shop-desc">A capful in a bucket of warm water. Great scent, serious clean</div>
+        <div class="shop-price">~$5</div>
+      </div>
+      <div class="shop-card">
+        <div class="shop-cat">Dishes</div>
+        <div class="shop-name">Dawn Dish Soap</div>
+        <div class="shop-desc">Also moonlights as a spot cleaner and floor additive in a pinch</div>
+        <div class="shop-price">~$3</div>
+      </div>
+      <div class="shop-card">
+        <div class="shop-cat">Secret Weapon</div>
+        <div class="shop-name">Arm & Hammer Baking Soda</div>
+        <div class="shop-desc">Gentle abrasive, deodorizer, and stain lifter. Keep one in the fridge too</div>
+        <div class="shop-price">~$2</div>
+      </div>
+      <div class="shop-card">
+        <div class="shop-cat">Secret Weapon</div>
+        <div class="shop-name">Lucy's White Vinegar</div>
+        <div class="shop-desc">Diluted for fridge, full-strength for mineral deposits. Non-toxic and cheap</div>
+        <div class="shop-price">~$5</div>
+      </div>
+      <div class="shop-card">
+        <div class="shop-cat">Stains + Upholstery</div>
+        <div class="shop-name">Folex Spray</div>
+        <div class="shop-desc">Cult favorite for fabric and carpet stains. Works on basically everything</div>
+        <div class="shop-price">~$8</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Tools</div>
+    <div class="shop-grid">
+      <div class="shop-card">
+        <div class="shop-cat">Floors</div>
+        <div class="shop-name">Bissell CrossWave Cordless</div>
+        <div class="shop-desc">Vacuums and mops in one pass. Perfect for a 1BR with pet hair</div>
+        <div class="shop-price">~$150 (worth it)</div>
+      </div>
+      <div class="shop-card">
+        <div class="shop-cat">Floors</div>
+        <div class="shop-name">Swiffer WetJet</div>
+        <div class="shop-desc">Budget alternative. Grab the hardwood solution if you have wood floors</div>
+        <div class="shop-price">~$35</div>
+      </div>
+      <div class="shop-card">
+        <div class="shop-cat">Scrubbing</div>
+        <div class="shop-name">OXO Scrub Brushes ×2</div>
+        <div class="shop-desc">One toilet-only, one for everything else. Label them immediately</div>
+        <div class="shop-price">~$8 each</div>
+      </div>
+      <div class="shop-card">
+        <div class="shop-cat">Wiping</div>
+        <div class="shop-name">Microfiber Cloths (12-pack)</div>
+        <div class="shop-desc">AmazonBasics pack is fine. Replace paper towels for almost everything</div>
+        <div class="shop-price">~$10</div>
+      </div>
+      <div class="shop-card">
+        <div class="shop-cat">Shower</div>
+        <div class="shop-name">OXO Shower Squeegee</div>
+        <div class="shop-desc">Use after every shower. Prevents soap scum almost entirely</div>
+        <div class="shop-price">~$12</div>
+      </div>
+      <div class="shop-card">
+        <div class="shop-cat">Organization</div>
+        <div class="shop-name">Cleaning Caddy</div>
+        <div class="shop-desc">Carry all your supplies room to room. Any plastic one works</div>
+        <div class="shop-price">~$8</div>
+      </div>
+    </div>
+
+    <div class="total-bar">
+      <div>
+        <div class="total-label">Estimated total (starter kit)</div>
+        <div style="font-size:11px; color:#7A7268; margin-top:3px;">Cleaners only, no vacuum</div>
+      </div>
+      <div class="total-amount">~$58</div>
+    </div>
+  </div>
+</div>
+
+</div><!-- end .content -->
+
+<div style="text-align:center; padding: 0 16px;">
+  <button class="reset-btn" onclick="resetAll()">↺ Reset all checkboxes</button>
+</div>
+
+<script>
+  const TOTAL_STEPS = document.querySelectorAll('.step').length;
+
+  function toggle(el) {
+    el.classList.toggle('done');
+    updateProgress();
+  }
+
+  function updateProgress() {
+    const done = document.querySelectorAll('.step.done').length;
+    const pct = Math.round((done / TOTAL_STEPS) * 100);
+    document.getElementById('progressFill').style.width = pct + '%';
+    document.getElementById('progressCount').textContent = done;
+    document.getElementById('progressPct').textContent = pct + '%';
+  }
+
+  function showTab(id) {
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.getElementById('panel-' + id).classList.add('active');
+    event.target.classList.add('active');
+  }
+
+  function resetAll() {
+    document.querySelectorAll('.step.done').forEach(el => el.classList.remove('done'));
+    updateProgress();
+  }
+</script>
+</body>
+</html>
